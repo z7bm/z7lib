@@ -81,10 +81,15 @@ public:
     void cs_on()  { cfg_reg &= ~QSPI_PCS_MASK; wpa(QSPI_CONFIG_REG, cfg_reg); }
     void cs_off() { cfg_reg |=  QSPI_PCS_MASK; wpa(QSPI_CONFIG_REG, cfg_reg); }
 
-    void man_cs_enable()  { cfg_reg &= ~QSPI_MANUAL_CS_MASK;     wpa(QSPI_CONFIG_REG, cfg_reg); }
-    void man_cs_disable() { cfg_reg |=  QSPI_MANUAL_CS_MASK;     wpa(QSPI_CONFIG_REG, cfg_reg); }
-    void start_transfer() { cfg_reg |=  QSPI_MAN_START_COM_MASK; wpa(QSPI_CONFIG_REG, cfg_reg); }
+    void man_cs_ensable() { cfg_reg |=  QSPI_MANUAL_CS_MASK; wpa(QSPI_CONFIG_REG, cfg_reg); }
+    void man_cs_disable() { cfg_reg &= ~QSPI_MANUAL_CS_MASK; wpa(QSPI_CONFIG_REG, cfg_reg); }
+    void start_transfer() { wpa(QSPI_CONFIG_REG, cfg_reg | QSPI_MAN_START_COM_MASK); }
 
+    void wait_rx_fifo_not_empty()
+    {
+        while( !(rpa(QSPI_INT_STS_REG) & QSPI_INT_STS_RX_FIFO_NOT_EMPTY_MASK) ) { }
+        while( !(rpa(QSPI_INT_STS_REG) & QSPI_INT_STS_RX_FIFO_NOT_EMPTY_MASK) ) { }
+    }
 
     enum CommandCode : uint8_t
     {
